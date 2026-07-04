@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kế hoạch dạy học theo tuần</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/handsontable/dist/handsontable.full.min.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/handsontable/dist/handsontable.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    /* BẠN COPY TOÀN BỘ NỘI DUNG TRONG FILE Style.html (Xóa 2 thẻ <style> ngoài cùng đi) VÀ DÁN VÀO ĐÂY */
+    /* Code CSS của bạn ở đây... */
+  </style>
+</head>
+<body>
+
+  <div id="main-app">
+    </div>
+
+  <script>
+    // ⚠️ ĐỔI THÀNH ĐƯỜNG LINK WEB APP MỚI CỦA BẠN SAU KHI DEPLOY CODE.GS
+    const GOOGLE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzi4j_aMQR_Szgr_-OYUysr9SgOjOq0Oi4OaveHAOHjcwS4S1wn9kFF0SGIhG5Wfber/exec";
+
+    window.google = {
+      script: {
+        run: (function() {
+          function dynamicRunner(successCallback, failureCallback) {
+            return new Proxy({}, {
+              get: (target, methodName) => {
+                if (methodName === 'withSuccessHandler') {
+                  return (callback) => dynamicRunner(callback, failureCallback);
+                }
+                if (methodName === 'withFailureHandler') {
+                  return (callback) => dynamicRunner(successCallback, callback);
+                }
+                
+                // Tự động chuyển đổi thành fetch POST gửi sang Apps Script
+                return function(...methodArgs) {
+                  fetch(GOOGLE_WEB_APP_URL, {
+                    method: 'POST',
+                    redirect: 'follow', // Khắc phục lỗi CORS 302
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Tránh lỗi Preflight
+                    body: JSON.stringify({
+                      action: methodName,
+                      args: methodArgs
+                    })
+                  })
+                  .then(response => {
+                    if (!response.ok) throw new Error("Mất kết nối máy chủ");
+                    return response.json();
+                  })
+                  .then(res => {
+                    if (res.status === 'success') {
+                      if (successCallback) successCallback(res.data);
+                    } else {
+                      if (failureCallback) failureCallback(res.message);
+                      else console.error("Lỗi:", res.message);
+                    }
+                  })
+                  .catch(error => {
+                    if (failureCallback) failureCallback(error.toString());
+                    else console.error("Lỗi mạng:", error);
+                  });
+                };
+              }
+            });
+          }
+          return dynamicRunner();
+        })()
+      }
+    };
+  </script>
+
+  <script>
+    /* BẠN COPY TOÀN BỘ NỘI DUNG TRONG FILE Script.html (Từ let hotInstance = null; ... cho đến hết) VÀ DÁN VÀO ĐÂY */
+    /* Code Javascript gốc của bạn sẽ chạy mượt mà tại đây! */
+  </script>
+
+</body>
+</html>
